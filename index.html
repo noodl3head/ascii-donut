@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D ASCII Donut</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <pre id="donut-screen"></pre>
+    <script src="sketch.js"></script>
+</body>
+</html>
+        <!-- const screenHeight = 40;
+
+        // Torus geometry
+        const R1 = 1;   // Radius of the "tube"
+        const R2 = 2;   // Radius from center of donut to center of tube
+        const K2 = 5;   // Distance from viewer to screen
+        const K1 = screenWidth * K2 * 3 / (8 * (R1 + R2)); // Scale factor
+
+        // ASCII "luminance" characters, from dark to bright
+        const luminanceChars = ".,-~:;=!*#$@";
+
+        // Rotation angles
+        let A = 0; // Rotation around X-axis
+        let B = 0; // Rotation around Z-axis
+
+        // --- Mouse Interaction State ---
+        let isDragging = false;
+        let startX = 0;
+        let startY = 0;
+        let lastA = A;
+        let lastB = B;
+
+        // Main rendering loop
+        function renderLoop() {
+            // Precompute sines and cosines of angles
+            const cosA = Math.cos(A);
+            const sinA = Math.sin(A);
+            const cosB = Math.cos(B);
+            const sinB = Math.sin(B);
+
+            // Buffers:
+            // 1. charBuffer: Stores the ASCII character for each (x, y) coordinate
+            // 2. zBuffer: Stores the 1/z (inverse depth) for each (x, y) coordinate
+            const charBuffer = Array(screenWidth * screenHeight).fill(' ');
+            const zBuffer = Array(screenWidth * screenHeight).fill(0);
+
+            // Loop through all angles for the torus surface
+            // theta (θ) goes around the main ring
+            for (let theta = 0; theta < 2 * Math.PI; theta += 0.07) {
+                const cosTheta = Math.cos(theta);
+                const sinTheta = Math.sin(theta);
+
+                // phi (φ) goes around the tube
+                for (let phi = 0; phi < 2 * Math.PI; phi += 0.02) {
+                    const cosPhi = Math.cos(phi);
+                    const sinPhi = Math.sin(phi);
+
+                    // 1. Calculate 3D coordinates (x, y, z) of the point on the torus
+                    const circleX = R2 + R1 * cosTheta;
+                    const x = circleX * (cosB * cosPhi + sinA * sinB * sinPhi) - R1 * cosA * sinB * sinTheta;
+                    const y = circleX * (sinB * cosPhi - sinA * cosB * sinPhi) + R1 * cosA * cosB * sinTheta;
+                    const z = K2 + circleX * cosA * sinPhi + R1 * sinA * sinTheta;
+                    const ooz = 1 / z; // 1/z: used for projection and Z-buffering
+
+                    // 2. Project 3D point to 2D screen coordinates
+                    const xp = Math.floor(screenWidth / 2 + K1 * ooz * x);
+                    const yp = Math.floor(screenHeight / 2 - K1 * ooz * y); // Y-axis is inverted
+
+                    // 3. Calculate luminance (dot product of surface normal and light vector)
+                    const L = cosPhi * cosTheta * sinB - cosA * cosTheta * sinPhi -
+                              sinA * sinTheta + cosB * (cosA * sinTheta - cosTheta * sinA * sinPhi);
+
+                    // 4. Z-buffer check
+                    if (L > 0) {
+                        const idx = xp + yp * screenWidth;
+                        if (xp >= 0 && xp < screenWidth && yp >= 0 && yp < screenHeight && ooz > zBuffer[idx]) {
+                            zBuffer[idx] = ooz; // Update Z-buffer
+                            const luminanceIdx = Math.floor(L * 8); // Map luminance to character
+                            charBuffer[idx] = luminanceChars[luminanceIdx];
+                        }
+                    }
+                }
+            }
+
+            // 5. Render the frame
+            let frame = "";
+            for (let j = 0; j < screenHeight; j++) {
+                frame += charBuffer.slice(j * screenWidth, (j + 1) * screenWidth).join('');
+                frame += '\n';
+            }
+            pre.textContent = frame;
+
+            // Call the next frame
+            requestAnimationFrame(renderLoop);
+        }
+
+        // --- Mouse Event Listeners ---
+
+        document.addEventListener('mousedown', (e) => {
+            isDragging = true;
+            startX = e.clientX;
+            startY = e.clientY;
+            lastA = A;
+            lastB = B;
+        });
+
+        document.addEventListener('mouseup', () => {
+            isDragging = false;
+        });
+
+        document.addEventListener('mousemove', (e) => {
+            if (isDragging) {
+                const deltaX = e.clientX - startX;
+                const deltaY = e.clientY - startY;
+                B = lastB + deltaX * 0.01;
+                A = lastA + deltaY * 0.01;
+            }
+        });
+
+        // Start the loop
+        requestAnimationFrame(renderLoop);
+    </script>
+</body>
+</html> -->
